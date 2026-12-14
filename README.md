@@ -4,6 +4,9 @@ Eine werbefreie YouTube-Desktop-App für Linux – mit normalem YouTube-Konto, W
 
 ![Startseite](screenshots/home.png)
 
+##Download!!
+Dateien Entpacken -> "dist" öffnen, OpenVideoXYZ.deb installieren
+
 ## Funktionen
 
 - **YouTube-ähnliches Layout** mit Seitenleiste, Suche inkl. Vorschlägen, Kategorien und deutschen Texten
