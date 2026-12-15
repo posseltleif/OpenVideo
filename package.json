@@ -14,6 +14,7 @@
     "postinstall": "node scripts/copy-vendor.js",
     "start": "electron .",
     "dist": "electron-builder",
+    "dist:gh": "npm run dist -- --linux AppImage deb && bash scripts/publish.sh",
     "dist:flatpak": "electron-builder --linux flatpak",
     "pack": "electron-builder --dir"
   },
