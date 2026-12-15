@@ -2,7 +2,7 @@
 
 A desktop YouTube client for Linux built with Electron. It plays videos through a local HLS proxy, supports normal YouTube sign-in, and includes queue, downloads, subscriptions, history, and theme settings.
 
-The UI is in German.
+The interface is available in German and English. Open **Settings → Appearance → Language** to switch; the choice is saved and applied immediately. German is the default.
 
 ## Screenshots
 
@@ -26,6 +26,7 @@ The UI is in German.
 - Personal feed, subscriptions, likes, and comments when signed in
 - Downloads with yt-dlp and ffmpeg (video or audio formats)
 - SponsorBlock skip support
+- German and English interface with a language switcher in Settings
 - Theme/layout presets, custom accent color, and editable keyboard shortcuts
 - Local media shortcuts (Twitch, Joyn, local folder, Jellyfin URL)
 

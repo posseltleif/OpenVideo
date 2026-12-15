@@ -12,6 +12,13 @@ import { esc, h, initials, modal, toast } from './util.js';
 import { closeMenu } from './components.js';
 import { Player } from './player.js';
 import { getActionForKey } from './shortcuts.js';
+import {
+  initI18nDom,
+  applyStaticTranslations,
+  translateTextNodes,
+  onLanguageChanged,
+  t,
+} from './i18n.js';
 
 import * as HomeView from './views/home.js';
 import * as SearchView from './views/search.js';
@@ -94,11 +101,12 @@ function bindWindowControls() {
   const syncMaxIcon = async () => {
     const max = await window.chroma.win.isMaximized();
     maxBtn.innerHTML = icon(max ? 'restore' : 'maximize');
-    maxBtn.title = max ? 'Wiederherstellen' : 'Maximieren';
+    maxBtn.title = max ? t('restore') : t('maximize');
   };
   syncMaxIcon();
   window.chroma.win.onState(({ maximized }) => {
     maxBtn.innerHTML = icon(maximized ? 'restore' : 'maximize');
+    maxBtn.title = maximized ? t('restore') : t('maximize');
   });
   document.getElementById('topbar').addEventListener('dblclick', (e) => {
     if (e.target.closest('button, input, a, .search, .win-controls')) return;
@@ -189,14 +197,15 @@ function setupAIFilter() {
   if (!wrap || !check) return;
   const sync = () => {
     check.checked = Boolean(state.settings?.feed?.hideAI);
-    wrap.title = check.checked ? 'KI-Videos werden ausgeblendet (klicken zum Anzeigen)' : 'KI-Videos ausblenden';
+    wrap.title = check.checked ? t('hideAIOn') : t('hideAITooltip');
     wrap.classList.toggle('active', check.checked);
   };
   sync();
   on('settings', sync);
+  onLanguageChanged(sync);
   check.addEventListener('change', async () => {
     await saveSettings({ feed: { hideAI: check.checked } });
-    toast(check.checked ? 'KI-Videos werden ausgeblendet' : 'KI-Videos werden angezeigt', 'info');
+    toast(check.checked ? t('aiHiddenToast') : t('aiShownToast'), 'info');
     document.dispatchEvent(new CustomEvent('chroma:rerender'));
   });
 }
@@ -795,7 +804,7 @@ async function router() {
     viewEl.innerHTML = '';
     const box = h(`<div class="empty">
       <div class="empty-ic">${icon('alert')}</div>
-      <h3>Etwas ist schiefgelaufen</h3>
+      <h3>${t('somethingWrong')}</h3>
       <p>${esc(err.message || String(err))}</p>
     </div>`);
     viewEl.appendChild(box);
@@ -808,6 +817,13 @@ async function router() {
 
 async function boot() {
   await initState();
+  initI18nDom();
+  applyStaticTranslations();
+  onLanguageChanged(() => {
+    applyStaticTranslations();
+    translateTextNodes(document);
+    if (currentRoute) router();
+  });
   initIcons();
   bindWindowControls();
   bindSidebar();
@@ -854,8 +870,8 @@ async function boot() {
     }
   });
 
-  window.addEventListener('online', () => toast('Wieder online', 'success', 1500));
-  window.addEventListener('offline', () => toast('Keine Internetverbindung', 'error', 3000));
+  window.addEventListener('online', () => toast(t('online'), 'success', 1500));
+  window.addEventListener('offline', () => toast(t('offline'), 'error', 3000));
 
   await router();
 

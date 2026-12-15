@@ -21,7 +21,12 @@ if ! git diff --cached --quiet; then
 fi
 git push origin HEAD:main
 
-if ! gh auth status >/dev/null 2>&1; then
+if [ -n "${GH_TOKEN:-}" ]; then
+  if ! gh api user >/dev/null 2>&1; then
+    echo "Hinweis: GitHub-Token funktioniert nicht. Quellcode wurde gepusht, Release ${TAG} wurde nicht hochgeladen." >&2
+    exit 0
+  fi
+elif ! gh auth status >/dev/null 2>&1; then
   echo "Hinweis: gh ist nicht angemeldet. Quellcode wurde gepusht, Release ${TAG} wurde nicht hochgeladen." >&2
   exit 0
 fi

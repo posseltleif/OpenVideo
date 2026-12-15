@@ -1,5 +1,6 @@
 import { rgba, luminance } from './util.js';
 import { DEFAULT_KEYS } from './shortcuts.js';
+import { setLanguage } from './i18n.js';
 
 const listeners = new Map();
 
@@ -39,6 +40,7 @@ export function normalizeLayout(layout) {
 }
 
 export const defaults = {
+  language: 'de',
   theme: { accent: '#ff0033', bg: 'dark', radius: 12, density: 'comfortable', hoverPreview: true, layout: 'youtube', compactSidebar: false, cardMotion: true, showCaptionsBtn: true, showSleepBtn: true, showMiniBtn: true, showPopoutBtn: true, showTheaterBtn: true },
   feed: { hideAI: false },
   services: { twitchChannel: '', joynUrl: 'https://www.joyn.de/', jellyfinUrl: '' },
@@ -97,6 +99,7 @@ export async function initState() {
     window.chroma.queue.get(),
   ]);
   state.settings = mergeDeep(defaults, settings || {});
+  setLanguage(state.settings.language || 'de');
   state.appInfo = info || {};
   state.queue = { items: [], index: -1, repeat: 'off', shuffle: false, ...(queue || {}) };
   applyTheme();
@@ -113,6 +116,9 @@ export async function initState() {
 
 export async function saveSettings(patch, { quiet = false } = {}) {
   state.settings = mergeDeep(state.settings, patch);
+  if (patch && Object.prototype.hasOwnProperty.call(patch, 'language')) {
+    setLanguage(patch.language || 'de');
+  }
   applyTheme();
   await window.chroma.settings.set(patch);
   window.dispatchEvent(new CustomEvent('openvideo:settings', { detail: state.settings }));

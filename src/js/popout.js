@@ -1,12 +1,16 @@
 import { icon } from './icons.js';
 import { secondsToTime } from './util.js';
 import { DEFAULT_KEYS, getActionForKey } from './shortcuts.js';
+import { setLanguage, initI18nDom, applyStaticTranslations } from './i18n.js';
 
 let keys = { ...DEFAULT_KEYS };
+initI18nDom();
 window.chroma?.settings
   ?.get()
   .then((saved) => {
     if (saved?.keys) keys = { ...DEFAULT_KEYS, ...saved.keys };
+    setLanguage(saved?.language || 'de');
+    applyStaticTranslations();
   })
   .catch(() => {});
 

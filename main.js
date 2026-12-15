@@ -25,6 +25,7 @@ const UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const DEFAULT_SETTINGS = {
+  language: 'de',
   theme: { accent: '#ff0033', bg: 'dark', radius: 12, density: 'comfortable', hoverPreview: true, layout: 'youtube', compactSidebar: false, cardMotion: true, showCaptionsBtn: true, showSleepBtn: true, showMiniBtn: true, showPopoutBtn: true, showTheaterBtn: true },
   feed: { hideAI: false },
   keys: {
@@ -54,6 +55,32 @@ const DEFAULT_SETTINGS = {
   window: { width: 1440, height: 900, maximized: false },
   sidebar: 'expanded',
 };
+
+const NATIVE_TEXT = {
+  de: {
+    invalidCookies: 'Keine gültigen YouTube-Cookies gefunden. Erwartet wird eine Netscape-cookies.txt, ein JSON-Export oder die Cookie-Zeile (z. B. „SID=…; SAPISID=…“).',
+    noBrowser: 'Kein unterstützter Browser gefunden. Bitte Firefox, Brave, Chrome oder Chromium installieren – oder die Cookies als cookies.txt importieren.',
+    noStream: 'Kein abspielbarer Stream gefunden',
+    chooseDownloadFolder: 'Download-Ordner wählen',
+    chooseMediaFolder: 'Medienordner wählen',
+    chooseM3u: 'M3U-Playlist wählen',
+    chooseCookies: 'Cookies-Datei auswählen',
+  },
+  en: {
+    invalidCookies: 'No valid YouTube cookies found. Expected a Netscape cookies.txt, a JSON export, or the cookie line (e.g. “SID=…; SAPISID=…”).',
+    noBrowser: 'No supported browser found. Please install Firefox, Brave, Chrome or Chromium – or import the cookies as cookies.txt.',
+    noStream: 'No playable stream found',
+    chooseDownloadFolder: 'Choose download folder',
+    chooseMediaFolder: 'Choose media folder',
+    chooseM3u: 'Choose M3U playlist',
+    chooseCookies: 'Choose cookies file',
+  },
+};
+
+function nativeT(key) {
+  const lang = stores.settings?.get()?.language === 'en' ? 'en' : 'de';
+  return NATIVE_TEXT[lang]?.[key] || NATIVE_TEXT.de[key] || key;
+}
 
 const DEFAULT_QUEUE = { items: [], index: 0, repeat: 'off', shuffle: false };
 
@@ -299,7 +326,7 @@ async function applyCookieText(input) {
     return {
       ok: false,
       error:
-        'Keine gültigen YouTube-Cookies gefunden. Erwartet wird eine Netscape-cookies.txt, ein JSON-Export oder die Cookie-Zeile (z. B. „SID=…; SAPISID=…“).',
+        nativeT('invalidCookies'),
     };
   }
   const outFile = userDataFile('cookies.txt');
@@ -475,7 +502,7 @@ function openBrowserLogin() {
     return {
       opened: false,
       error:
-        'Kein unterstützter Browser gefunden. Bitte Firefox, Brave, Chrome oder Chromium installieren – oder die Cookies als cookies.txt importieren.',
+        nativeT('noBrowser'),
     };
   }
   const profile =
@@ -870,7 +897,7 @@ async function getStream(videoId) {
       duration: info.duration,
     };
   }
-  throw new Error('Kein abspielbarer Stream gefunden');
+  throw new Error(nativeT('noStream'));
 }
 
 /* ------------------------------------------------------------------ */
@@ -920,7 +947,7 @@ function registerIpc() {
   ipcMain.handle('dialog:pickFolder', async () => {
     const res = await dialog.showOpenDialog(mainWindow, {
       properties: ['openDirectory', 'createDirectory'],
-      title: 'Download-Ordner wählen',
+      title: nativeT('chooseDownloadFolder'),
     });
     return res.canceled ? null : res.filePaths[0];
   });
@@ -928,7 +955,7 @@ function registerIpc() {
   ipcMain.handle('media:pickFolder', async () => {
     const res = await dialog.showOpenDialog(mainWindow, {
       properties: ['openDirectory'],
-      title: 'Medienordner wählen',
+      title: nativeT('chooseMediaFolder'),
     });
     if (res.canceled || !res.filePaths[0]) return null;
     const folder = res.filePaths[0];
@@ -954,7 +981,7 @@ function registerIpc() {
   ipcMain.handle('media:pickM3U', async () => {
     const res = await dialog.showOpenDialog(mainWindow, {
       properties: ['openFile'],
-      title: 'M3U-Playlist wählen',
+      title: nativeT('chooseM3u'),
       filters: [{ name: 'Playlist', extensions: ['m3u','m3u8','txt'] }, { name: 'Alle Dateien', extensions: ['*'] }],
     });
     if (res.canceled || !res.filePaths[0]) return null;
@@ -1021,7 +1048,7 @@ function registerIpc() {
   ipcMain.handle('account:importFile', async () => {
     try {
       const pick = await dialog.showOpenDialog(mainWindow, {
-        title: 'Cookies-Datei auswählen',
+        title: nativeT('chooseCookies'),
         properties: ['openFile'],
         filters: [
           { name: 'Cookies (txt / json)', extensions: ['txt', 'json'] },

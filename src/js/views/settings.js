@@ -1,5 +1,6 @@
 import { icon } from '../icons.js';
 import { state, saveSettings, refreshAccount, LAYOUT_PRESETS, normalizeLayout } from '../state.js';
+import { LANGUAGES, getLanguage, t } from '../i18n.js';
 import { esc, h, toast, modal, initials } from '../util.js';
 import {
   SHORTCUT_ACTIONS,
@@ -222,6 +223,16 @@ export async function render(view, params, query, ctx) {
     iconName: 'palette',
     sub: 'YouTube-Presets, Akzentfarbe, Hintergrund und Player-Buttons',
     children: [
+      selectRow({
+        label: t('language'),
+        desc: t('languageDesc'),
+        value: getLanguage(),
+        options: LANGUAGES,
+        onChange: async (v) => {
+          await saveSettings({ language: v }, { quiet: true });
+          window.dispatchEvent(new CustomEvent('chroma:rerender'));
+        },
+      }),
       h('<div class="setting-row stack"><div class="sr-text"><div class="sr-label">Akzentfarbe</div><div class="sr-desc">Wird für Buttons, Fortschritt und Highlights verwendet</div></div></div>'),
       swatches,
       bgRow,
