@@ -5,6 +5,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="/home/leif/.local/node20/bin:/home/leif/.local/bin:$PATH"
 
+TOKEN_FILE="${OPENVIDEO_GITHUB_TOKEN_FILE:-$HOME/.config/openvideo/github_token}"
+if [ -f "$TOKEN_FILE" ]; then
+  export GH_TOKEN="$(cat "$TOKEN_FILE")"
+fi
+
 VERSION="$(node -p "require('./package.json').version")"
 TAG="v${VERSION}"
 APPIMAGE="dist/OpenVideo-${VERSION}.AppImage"

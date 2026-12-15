@@ -5,3 +5,11 @@ dist/
 
 vendored yt-dlp Extractor mit GitHub-Secret-Scan-False-Positives
 vendor/py/yt_dlp/extractor/shahid.py
+
+# Python-Caches und yt-dlp-Extractor mit fremden API-Keys
+__pycache__/
+*.pyc
+vendor/py/yt_dlp/extractor/stacommu.py
+vendor/py/yt_dlp/extractor/wrestleuniverse.py
+vendor/py/yt_dlp/extractor/googledrive.py
+vendor/py/yt_dlp/extractor/cybrary.py
