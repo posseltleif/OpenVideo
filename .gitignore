@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+vendored yt-dlp Extractor mit GitHub-Secret-Scan-False-Positives
+vendor/py/yt_dlp/extractor/shahid.py

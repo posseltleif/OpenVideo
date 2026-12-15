@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: #000; color: #fff; font-family: sans-serif; }
+  video { width: 100vw; height: 100vh; object-fit: contain; }
+</style>
+</head>
+<body>
+<video id="v" autoplay controls></video>
+<script src="vendor/hls.min.js"></script>
+<script>
+window.__err = null;
+const v = document.getElementById('v');
+v.addEventListener('error', () => { window.__err = v.error && (v.error.message + ' code=' + v.error.code); });
+window.__test = function (master) {
+  return new Promise((resolve) => {
+    const hls = new Hls({ enableWorker: false, debug: false });
+    window.__player = hls;
+    hls.on(Hls.Events.MANIFEST_PARSED, (e, data) => {
+      v.play().then(() => resolve({ ok: true, levels: data.levels.map(l => l.height) }))
+        .catch(err => resolve({ ok: false, playErr: err.message }));
+    });
+    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, (e, data) => console.log('AUDIO TRACKS', data.audioTracks.length));
+    hls.on(Hls.Events.LEVEL_SWITCHED, (e, data) => console.log('LEVEL', hls.levels[data.level].height));
+    hls.on(Hls.Events.ERROR, (e, data) => {
+      console.log('HLS ERROR', data.type, data.details, data.response && data.response.code, data.reason || '');
+    });
+    hls.loadSource(master);
+    hls.attachMedia(v);
+    setTimeout(() => resolve({ timeout: true }), 10000);
+  });
+};
+</script>
+</body>
+</html>

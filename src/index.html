@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de" data-bg="dark" data-sidebar="expanded">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' blob: data: http://127.0.0.1:* https:; connect-src 'self' data: blob: http://127.0.0.1:* https:; font-src 'self' data:; object-src 'none'">
+  <title>OpenVideo</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <div class="tb-left">
+        <button class="icon-btn" id="menu-btn" title="Menü"></button>
+        <a class="brand" href="#/" title="OpenVideo – Startseite">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <defs>
+                <linearGradient id="brandGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="var(--accent)"/>
+                  <stop offset="1" stop-color="var(--accent-2, var(--accent))"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="7" width="36" height="26" rx="8" fill="url(#brandGrad)"/>
+              <path d="M16.5 13.8v12.4L27.6 20 16.5 13.8Z" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">Open<span>Video</span></span>
+        </a>
+        <div class="services-menu" id="services-menu">
+          <button class="services-btn" id="services-btn" title="Weitere Dienste" aria-haspopup="true" aria-expanded="false">
+            <span class="services-btn-label">Dienste</span>
+            <span class="services-chevron" data-icon="chevronDown"></span>
+          </button>
+          <div class="services-dropdown hidden" id="services-dropdown">
+            <div class="sd-head">Weitere Dienste</div>
+            <button class="sd-item" data-service="media"><span data-icon="filmPlay"></span><span>Medien &amp; Dienste</span></button>
+            <button class="sd-item" data-service="twitch"><span data-icon="play"></span><span>Twitch</span></button>
+            <button class="sd-item" data-service="joyn"><span data-icon="film"></span><span>Joyn</span></button>
+            <button class="sd-item" data-service="local"><span data-icon="folder"></span><span>Lokal / Jellyfin</span></button>
+            <div class="sd-sep"></div>
+            <button class="sd-item sd-footer" data-service="media"><span>Dienste verwalten</span><span data-icon="chevronRight"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tb-center">
+        <form class="search" id="search-form" role="search" autocomplete="off">
+          <div class="search-box">
+            <span class="search-leading" id="search-leading"></span>
+            <input id="search-input" type="text" placeholder="Suchen" aria-label="Suchen" spellcheck="false">
+            <button type="button" class="search-clear hidden" id="search-clear" title="Löschen"></button>
+          </div>
+          <button class="search-btn" type="submit" title="Suchen" id="search-submit"></button>
+          <button class="mic-btn" type="button" id="mic-btn" title="Sprachsuche"></button>
+          <div class="suggestions hidden" id="suggestions"></div>
+        </form>
+        <label class="ai-filter-toggle" id="ai-filter-toggle" title="KI-Videos ausblenden">
+          <input type="checkbox" id="ai-filter-check">
+          <span class="ai-filter-ui" aria-hidden="true">
+            <span class="ai-filter-icon">
+              <span class="ai-filter-text">AI</span>
+              <span class="ai-filter-slash"></span>
+            </span>
+          </span>
+          <span class="ai-filter-label">KI</span>
+        </label>
+      </div>
+
+      <div class="tb-right">
+        <button class="icon-btn hidden" id="cast-btn" title="Auf Gerät wiedergeben"></button>
+        <button class="icon-btn" id="quick-downloads" title="Downloads"></button>
+        <button class="icon-btn" id="quick-queue" title="Warteschlange"></button>
+        <button class="icon-btn" id="settings-btn" title="Einstellungen"></button>
+        <button class="avatar-btn" id="account-btn" title="Konto"></button>
+        <div class="win-controls">
+          <button class="win-btn" id="win-min" title="Minimieren"></button>
+          <button class="win-btn" id="win-max" title="Maximieren"></button>
+          <button class="win-btn win-close" id="win-close" title="Schließen"></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav">
+          <a class="nav-item" href="#/" data-nav="home"><span class="nav-ic" data-icon="home"></span><span class="nav-label">Start</span></a>
+          <a class="nav-item" href="#/subscriptions" data-nav="subscriptions"><span class="nav-ic" data-icon="subs"></span><span class="nav-label">Abos</span></a>
+          <div class="nav-sep"></div>
+          <div class="nav-title">Du</div>
+          <a class="nav-item" href="#/history" data-nav="history"><span class="nav-ic" data-icon="history"></span><span class="nav-label">Verlauf</span></a>
+          <a class="nav-item" href="#/playlists" data-nav="playlists"><span class="nav-ic" data-icon="queue"></span><span class="nav-label">Playlists</span></a>
+          <a class="nav-item" href="#/media" data-nav="media"><span class="nav-ic" data-icon="film"></span><span class="nav-label">Medien</span></a>
+          <a class="nav-item" href="#/queue" data-nav="queue"><span class="nav-ic" data-icon="queue"></span><span class="nav-label">Warteschlange</span></a>
+          <a class="nav-item" href="#/downloads" data-nav="downloads"><span class="nav-ic" data-icon="download"></span><span class="nav-label">Downloads</span></a>
+          <div class="nav-sep"></div>
+          <div class="nav-title">Entdecken</div>
+          <a class="nav-item" href="#/search?q=Musik" data-nav="music"><span class="nav-ic" data-icon="music"></span><span class="nav-label">Musik</span></a>
+          <a class="nav-item" href="#/search?q=Gaming" data-nav="gaming"><span class="nav-ic" data-icon="gamepad"></span><span class="nav-label">Gaming</span></a>
+          <a class="nav-item" href="#/search?q=Nachrichten" data-nav="news"><span class="nav-ic" data-icon="news"></span><span class="nav-label">Nachrichten</span></a>
+          <a class="nav-item" href="#/search?q=Filme" data-nav="film"><span class="nav-ic" data-icon="film"></span><span class="nav-label">Filme</span></a>
+          <div class="nav-sep"></div>
+          <a class="nav-item" href="#/settings" data-nav="settings"><span class="nav-ic" data-icon="gear"></span><span class="nav-label">Einstellungen</span></a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="foot-links">Über OpenVideo · Keine Werbung · Lokale Wiedergabe</div>
+          <div class="foot-copy">© 2026 OpenVideo</div>
+        </div>
+      </aside>
+
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="mini-root"></div>
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+
+  <script src="vendor/hls.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "name": "openvideo",
+  "productName": "OpenVideo",
+  "version": "1.0.0",
+  "description": "OpenVideo – eine werbefreie YouTube-Desktop-App für Linux mit Warteschlange, Statistiken, Downloads und Farb-Customizer",
+  "main": "main.js",
+  "author": {
+    "name": "OpenVideo",
+    "email": "hello@openvideo.app"
+  },
+  "homepage": "https://openvideo.app",
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.js",
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:flatpak": "electron-builder --linux flatpak",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "hls.js": "^1.5.20"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "de.chromatube.app",
+    "productName": "OpenVideo",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "backend/**/*",
+      "build/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "backend/cookie_export.py",
+      "vendor/**/*",
+      "node_modules/ffmpeg-static/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": "vendor"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png"
+    }
+  }
+}
